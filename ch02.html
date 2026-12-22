@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2장 대상 업무 따라 하기</title><meta name="description" content="AI에게 맡길 업무를 어디까지 잘게 나눠야 할까">
+<meta property="og:title" content="2장 대상 업무 따라 하기"><meta property="og:description" content="AI에게 맡길 업무를 어디까지 잘게 나눠야 할까"><meta property="og:image" content="https://eminoart.github.io/secure-ai-plan/img/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body class="chp">
+<nav class="top"><a href="index.html">전체 목록</a><span>2 / 12장</span></nav>
+<header class="ch"><div class="in"><div><p>2장. 에이전트에 맡길 업무를 나눈다</p><h1>대상 업무</h1><p class="q">AI에게 맡길 업무를 어디까지 잘게 나눠야 할까</p></div><img src="img/ch02.jpg" alt="" width="960" height="640"></div></header>
+<main><div class="band two"><section><h2>따라 할 순서</h2><ol class="steps"><li>현업 담당자에게 아래 다섯 가지를 묻습니다.</li><li>업무를 들어오는 것, 판단, 나가는 것, 확인하는 사람으로 나눠 한 문장씩 적습니다.</li><li>건수, 건당 시간, 오류를 재고 잰 기간과 방법을 함께 적습니다.</li><li>점검표로 첫 업무를 고르고, 뺀 업무와 이유도 남깁니다.</li></ol></section>
+<aside><h2>마치면 남는 것</h2><ul><li>들어오는 것, 판단, 나가는 것, 확인하는 사람을 적은 업무표</li><li>시작하기 좋은 업무를 고르는 질문</li><li>이번 계획에서 뺄 업무와 그 이유</li></ul><a class="dl" href="files/plan-form.docx" download="빈-추진계획서-서식.docx"><b>빈 추진 계획서</b><span>워드. 모든 칸이 한 부에</span></a></aside></div><div class="band"><h2>복사해 쓰는 문장</h2><p>대괄호 안을 우리 기관의 값으로 바꾸세요.</p><figure class="copy"><figcaption>현업에 물어볼 것<button type="button" data-copy="c0">복사</button></figcaption><pre id="c0">- 같은 확인을 되풀이하는 일은 무엇입니까
+- 그 일은 한 달에 몇 건이고, 한 건에 몇 분 걸립니까
+- 맞았는지 틀렸는지는 무엇을 보고 압니까
+- 가장 자주 틀리거나 되돌아오는 곳은 어디입니까
+- 틀리면 누가, 언제 알게 됩니까</pre></figure></div><div class="band form"><h2>채울 칸</h2><p>빈 서식 파일의 다-3와 같은 표입니다.</p><p>업무마다 한 장씩 쓰세요.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>적을 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업무 이름과 담당</td>
+<td>[업무], [부서와 인원]</td>
+</tr>
+<tr>
+<td>입력과 결과물</td>
+<td>[들어오는 것], [나가는 것]</td>
+</tr>
+<tr>
+<td>에이전트가 하는 일</td>
+<td>[나눈 일]</td>
+</tr>
+<tr>
+<td>에이전트가 하지 않는 일</td>
+<td>[판정, 발송 등]</td>
+</tr>
+<tr>
+<td>사람이 확인하는 곳</td>
+<td>[누가] [무엇과 대조해] [어떤 행동 전에] 확인</td>
+</tr>
+<tr>
+<td>정보의 성격(잠정)</td>
+<td>[개인정보 / 고객 정보 / 내부 문서 / 공개 문서]</td>
+</tr>
+<tr>
+<td>도입 전 값</td>
+<td>한 달 [ ]건, 건당 [ ]분, 오류 [ ]건 중 [ ]건, 잰 기간과 방법 [ ]</td>
+</tr>
+<tr>
+<td>목표</td>
+<td>건당 [ ]분, 오류 [ ]% 이하</td>
+</tr>
+<tr>
+<td>고른 까닭, 뺀 업무</td>
+<td>[까닭], [뺀 업무와 이유]</td>
+</tr>
+</tbody>
+</table></div></div><div class="band"><h2>채운 모습 보기</h2><p>두 곳 모두 지어낸 기관과 회사입니다.</p><details><summary>공공 견본 <small>가상의 예</small></summary><p><strong>가상 견본</strong> 실제 기관의 계획서가 아닙니다. 설정과 숫자는 모두 지어낸 값입니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>신청 서류 점검 (첫 업무)</th>
+<th>규정 답변 (다음 업무)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>담당</td>
+<td>지원사업 부서 4명</td>
+<td>규정 담당 부서 2명</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>신청서와 붙임 서류(주민등록번호와 소득 자료 포함)</td>
+<td>직원의 질문, 규정·지침</td>
+</tr>
+<tr>
+<td>에이전트가 하는 일</td>
+<td>서류 종류 구분, 빠진 서류 확인, 신청서와 붙임 서류 내용 대조, 보완 요청문 초안</td>
+<td>관련 조항 찾기, 근거를 붙인 답 초안</td>
+</tr>
+<tr>
+<td>결과물</td>
+<td>점검표('있음·없음', '같음·다름', '확인 필요'만 표시)와 보완 요청문 초안</td>
+<td>답과 근거 조항. 없으면 '규정에서 찾지 못함'</td>
+</tr>
+<tr>
+<td>에이전트가 하지 않는 일</td>
+<td>소득 기준을 채웠는지 계산하기, '적합·부적합' 표시, 점수·순위 매기기, 보완하지 않은 신청의 자동 탈락 처리</td>
+<td>규정의 풀이, 예외 인정</td>
+</tr>
+<tr>
+<td>사람이 확인하는 곳</td>
+<td>담당자가 점검표를 확인하고 보완 요청을 보냄</td>
+<td>질문한 직원이 근거 조항을 열어 봄. 해석이 필요하면 규정 담당 부서에 물음</td>
+</tr>
+<tr>
+<td>정보의 성격</td>
+<td>주민등록번호와 소득 자료 등 개인정보 포함. 외부로 보내지 않음</td>
+<td>공개 규정과 내부 지침이 섞임. 외부로 보내지 않음</td>
+</tr>
+<tr>
+<td>한 달 처리량</td>
+<td>360건</td>
+<td>300건</td>
+</tr>
+<tr>
+<td>지금 걸리는 시간</td>
+<td>건당 20분, 한 달 120시간</td>
+<td>건당 15분, 한 달 75시간</td>
+</tr>
+<tr>
+<td>도입 전 오류</td>
+<td>빠진 서류가 있는 50건 중 4건을 놓침(8%). 표본 200건</td>
+<td>첫 답을 고친 것 100건 중 6건(6%)</td>
+</tr>
+<tr>
+<td>목표 시간</td>
+<td>건당 12분, 한 달 72시간</td>
+<td>건당 9분, 한 달 45시간</td>
+</tr>
+<tr>
+<td>목표 오류</td>
+<td>놓친 비율 4% 이하</td>
+<td>고친 비율 4% 이하</td>
+</tr>
+<tr>
+<td>줄이는 시간</td>
+<td>한 달 48시간</td>
+<td>한 달 30시간</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>합계: 지금 한 달 195시간에서 목표 117시간으로. 한 달 78시간, 1년 936시간(40%)을 줄임</li>
+<li>첫 업무로 고른 까닭: 답의 형태가 정해져 있고, 빠진 서류는 틀렸을 때 바로 확인할 수 있음</li>
+<li>이번에 만들지 않는 업무: 민원 답변 초안(다음 계획), 회의록 정리(공통기반 이용 검토)</li>
+<li>도입 전 오류와 목표 오류는 사람의 확인까지 거친 값. 사전 시험과 검수의 기준은 모델이 혼자 낸 결과의 값이므로 바로 견주지 않음</li>
+</ul></details><details><summary>금융 견본 <small>가상의 예</small></summary><p><strong>가상 견본</strong> 실제 회사의 계획서가 아닙니다. 설정과 숫자는 모두 지어낸 값입니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>첫 업무</th>
+<th>상담 분류</th>
+<th>상담 답변 초안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>담당</td>
+<td>상담 운영 부서 상담원 40명</td>
+<td>같음</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>글로 들어온 고객 문의</td>
+<td>분류된 문의, 약관·상품설명서</td>
+</tr>
+<tr>
+<td>에이전트가 하는 일</td>
+<td>다섯 유형 가운데 하나로 나누기</td>
+<td>관련 약관을 찾아 답 초안 쓰기</td>
+</tr>
+<tr>
+<td>결과물</td>
+<td>상담 유형</td>
+<td>근거 약관이 붙은 답변 초안</td>
+</tr>
+<tr>
+<td>사람이 확인하는 곳</td>
+<td>상담원이 유형을 확인함</td>
+<td>상담원이 근거를 보고 고친 뒤 직접 보냄</td>
+</tr>
+<tr>
+<td>정보의 성격</td>
+<td>고객 정보 포함. 외부로 보내지 않음</td>
+<td>고객 정보 포함. 외부로 보내지 않음</td>
+</tr>
+<tr>
+<td>한 달 처리량</td>
+<td>3,000건</td>
+<td>3,000건</td>
+</tr>
+<tr>
+<td>지금 걸리는 시간</td>
+<td>건당 2분, 한 달 100시간</td>
+<td>건당 8분, 한 달 400시간</td>
+</tr>
+<tr>
+<td>도입 전 오류</td>
+<td>500건 중 40건 잘못 보냄(8%)</td>
+<td>500건 중 15건 정정(3%)</td>
+</tr>
+<tr>
+<td>목표 시간</td>
+<td>건당 1분, 한 달 50시간</td>
+<td>건당 5분, 한 달 250시간</td>
+</tr>
+<tr>
+<td>목표 오류</td>
+<td>5% 이하</td>
+<td>2% 이하</td>
+</tr>
+<tr>
+<td>줄이는 시간</td>
+<td>한 달 50시간</td>
+<td>한 달 150시간</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>다음 업무</th>
+<th>내규 답변</th>
+<th>회의록 정리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>담당</td>
+<td>내규 담당 부서 3명</td>
+<td>각 부서 회의 담당자 60명</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>직원의 질문, 내규</td>
+<td>회의를 받아 적은 글</td>
+</tr>
+<tr>
+<td>에이전트가 하는 일</td>
+<td>관련 내규를 찾아 근거와 함께 답하기</td>
+<td>결정 사항, 담당, 기한 뽑기</td>
+</tr>
+<tr>
+<td>결과물</td>
+<td>답과 근거 조항</td>
+<td>회의록 초안</td>
+</tr>
+<tr>
+<td>사람이 확인하는 곳</td>
+<td>질문한 직원이 근거를 엶</td>
+<td>회의 담당자가 참석자에게 확인함</td>
+</tr>
+<tr>
+<td>정보의 성격</td>
+<td>사내 문서. 외부로 보내지 않음</td>
+<td>경영 정보가 섞일 수 있음. 외부로 보내지 않음</td>
+</tr>
+<tr>
+<td>한 달 처리량</td>
+<td>500건</td>
+<td>100건</td>
+</tr>
+<tr>
+<td>지금 걸리는 시간</td>
+<td>건당 12분, 한 달 100시간</td>
+<td>건당 60분, 한 달 100시간</td>
+</tr>
+<tr>
+<td>도입 전 오류</td>
+<td>첫 답을 고친 것 100건 중 5건(5%)</td>
+<td>50건 중 5건에서 결정 사항 누락(10%)</td>
+</tr>
+<tr>
+<td>목표 시간</td>
+<td>건당 9분, 한 달 75시간</td>
+<td>건당 30분, 한 달 50시간</td>
+</tr>
+<tr>
+<td>목표 오류</td>
+<td>4% 이하</td>
+<td>5% 이하</td>
+</tr>
+<tr>
+<td>줄이는 시간</td>
+<td>한 달 25시간</td>
+<td>한 달 50시간</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>상담 유형 다섯: 상품 문의, 계약 변경, 지급·청구, 불만, 상담원에게 바로 넘김</li>
+<li>합계: 지금 한 달 700시간에서 목표 425시간으로. 한 달 275시간, 1년 3,300시간(약 39%)을 줄임</li>
+<li>첫 업무로 고른 까닭: 처리량이 가장 많고, 고객에게 보내기 전에 상담원이 확인하는 절차가 이미 있음. 상담을 분류와 초안으로 나눈 덕분에 모델도 따로 고를 수 있음</li>
+<li>이번에 만들지 않는 업무: 대출 서류 점검(심사로 이어져 이번 계획에서 제외)</li>
+<li>도입 전 오류와 목표 오류는 사람의 확인까지 거친 값. 사전 시험과 검수의 기준은 모델이 혼자 낸 결과의 값이므로 바로 견주지 않음</li>
+</ul></details></div><div class="band"><h2>점검표: 업무 고르기</h2><ul class="chk"><li><label><input type="checkbox" id="2-1-0"><span>무엇이 들어오고, 무엇을 판단하고, 무엇이 나가고, 누가 확인하는지 한 문장씩 적었다</span></label></li><li><label><input type="checkbox" id="2-1-1"><span>자격 판정과 심사를 확인하는 일과 갈라 놓았다</span></label></li><li><label><input type="checkbox" id="2-1-2"><span>답의 형태가 정해져 있고 근거 문서가 있다</span></label></li><li><label><input type="checkbox" id="2-1-3"><span>틀렸을 때 바로 알 수 있다</span></label></li><li><label><input type="checkbox" id="2-1-4"><span>건수, 시간, 오류를 쟀고 잰 방법을 남겼다</span></label></li><li><label><input type="checkbox" id="2-1-5"><span>정답을 정하고 결과를 확인할 현업 담당자가 있다</span></label></li><li><label><input type="checkbox" id="2-1-6"><span>모델 없이 기존 기능으로 되는 일을 덜어 냈다</span></label></li></ul></div><div class="band end"><label class="done"><input type="checkbox" id="done-2"><span>이 장의 칸을 채웠습니다</span></label><p class="pn"><a href="ch01.html">이전: 추진 배경과 목표</a><a class="btn" href="ch03.html">다음: 추진 방식</a></p></div></main>
+<footer class="band"><p>『망분리 기관의 AI 에이전트 도입 계획』(이민호)의 실습 페이지입니다. 견본의 기관과 회사, 숫자는 모두 지어낸 값입니다. 실제 계획서나 모델 성능의 근거로 옮기지 마세요.</p>
+<p>규정은 2026년 12월 22일에 확인했습니다. 결재를 올리기 전에 원문을 다시 대조하세요. 서식은 자기 기관의 계획서를 쓰는 데 고쳐 쓸 수 있습니다. © 이민호</p></footer>
+<script src="app.js"></script></body></html>

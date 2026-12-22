@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9장 예산과 발주 따라 하기</title><meta name="description" content="장비 값 말고 무엇을 더 적어야 예산이 모자라지 않을까">
+<meta property="og:title" content="9장 예산과 발주 따라 하기"><meta property="og:description" content="장비 값 말고 무엇을 더 적어야 예산이 모자라지 않을까"><meta property="og:image" content="https://eminoart.github.io/secure-ai-plan/img/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body class="chp">
+<nav class="top"><a href="index.html">전체 목록</a><span>9 / 12장</span></nav>
+<header class="ch"><div class="in"><div><p>9장. 예산과 발주: 장비 값만 적으면 모자란다</p><h1>예산과 발주</h1><p class="q">장비 값 말고 무엇을 더 적어야 예산이 모자라지 않을까</p></div><img src="img/ch09.jpg" alt="" width="960" height="640"></div></header>
+<main><div class="band two"><section><h2>따라 할 순서</h2><ol class="steps"><li>업무표와 구성도의 값으로 견적을 부탁합니다.</li><li>시험을 통과할 때와 통과하지 못할 때, 두 안의 비용을 함께 적습니다. 받지 못한 칸에는 0 대신 &quot;견적 전&quot;이라고 씁니다.</li><li>비용·효과 계산표에 값을 넣어 3년 합계와 해마다의 효과를 셈합니다.</li><li>제안요청서 요구사항과 중단 기준을 붙입니다.</li></ol></section>
+<aside><h2>마치면 남는 것</h2><ul><li>장비부터 운영 인력까지 항목별 비용표</li><li>모델을 키우게 될 경우까지 함께 계산하는 법</li><li>제안요청서에 넣을 요구사항</li></ul><a class="dl" href="files/plan-form.docx" download="빈-추진계획서-서식.docx"><b>빈 추진 계획서</b><span>워드. 모든 칸이 한 부에</span></a><a class="dl" href="files/cost-benefit.xlsx" download="비용-효과-계산표.xlsx"><b>비용·효과 계산표</b><span>엑셀. 값을 넣으면 해마다 셈함</span></a></aside></div><div class="band"><h2>복사해 쓰는 문장</h2><p>대괄호 안을 우리 기관의 값으로 바꾸세요.</p><figure class="copy"><figcaption>제안요청서 요구사항 11개<button type="button" data-copy="c0">복사</button></figcaption><pre id="c0">1. 대상 업무는 붙임 업무표에 적은 업무로 한정한다.
+2. 목적이나 정보 등급이 다른 업무는 모델, 데이터, 실행 환경을 나누어 구성한다. 한 업무의 모델만 바꿀 수 있어야 한다.
+3. 제안하는 모델의 총 파라미터를 적는다. 활성 파라미터만 적지 않는다.
+4. 시험한 모델과 납품하는 모델은 버전과 저장 방식(양자화)이 같아야 한다. 달라지면 다시 시험한다.
+5. 구축 뒤 발주자가 정한 내부 문서와 문항으로 다시 시험한다. 통과 기준은 붙임 검수 기준을 따른다.
+6. 통과하지 못한 업무의 보완 방법, 기간, 추가 비용을 제안서에 적는다.
+7. 모델과 소프트웨어의 반입 목록, 출처, 무결성 확인 자료를 낸다. 라이선스 원문을 붙이고, 납품에 별도 계약이 필요한지 적는다.
+8. 다시 시도하는 횟수와 멈추는 조건은 모델의 판단에 맡기지 않고 시스템에 정해 넣는다. 사람이 바로 멈출 수 있는 기능을 둔다.
+9. 장비의 납기와 견적의 유효기간을 적고, 늦어질 때의 일정을 함께 제시한다.
+10. 사고가 나면 기록과 증거를 지우지 않고 보전하며, 발주자의 조사와 보고에 협조한다.
+11. 사업이 끝날 때 문항, 설정, 운영 기록, 모델 교체 절차를 넘긴다.</pre></figure></div><div class="band form"><h2>채울 칸</h2><p>빈 서식 파일의 다-10와 같은 표입니다.</p><p>금액은 견적서의 값을 원 단위로 적으세요. 견본의 지수는 옮기지 마세요. 견적을 받지 못한 칸에는 0 대신 '견적 전'이라고 쓰세요. 두 안의 이름은 시험 결과에 따라 정하세요.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>시험 결과</th>
+<th>안 1</th>
+<th>안 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모두 통과함 (견본 가-10)</td>
+<td>요구안: 시험한 모델 그대로</td>
+<td>대비안: [내부 문서 시험에서 떨어질 수 있는 업무]만 더 큰 모델</td>
+</tr>
+<tr>
+<td>이미 떨어진 업무가 있음 (견본 나-10)</td>
+<td>채택안: [떨어진 업무]만 더 큰 모델</td>
+<td>비교안: [저사양만 / 모두 대형]. 고르지 않은 까닭을 적음</td>
+</tr>
+</tbody>
+</table></div>
+<p>비교안이 둘이면 칸을 하나 늘리세요.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>칸 (단위: 원, 부가가치세 [포함 / 별도])</th>
+<th>안 1: [이름]</th>
+<th>안 2: [이름]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장비</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>구축·연동</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>문서 정리</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>보안 대책과 심의 대응</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>시험·검수</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>교육</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>예비</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>구축비 합계</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>1년 운영비</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>3년 합계(구축비 합계 + 1년 운영비 × 3)</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>칸</th>
+<th>적을 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>운영비와 직원 시간</td>
+<td>1년 운영비에 직원의 운영 시간을 [넣음 / 넣지 않음]. 넣지 않았으면 효과에서 한 번만 뺌</td>
+</tr>
+<tr>
+<td>견적의 근거</td>
+<td>받은 날 [ ], 유효기간 [ ], 납기 [ ]주</td>
+</tr>
+<tr>
+<td>대비안으로 바꿀 때</td>
+<td>더 드는 구축비 [ ]원, 예비로 되는가 [예 / 아니요], 모자라면 마련할 방법 [ ]</td>
+</tr>
+<tr>
+<td>고르지 않은 안</td>
+<td>[안 이름], [까닭]</td>
+</tr>
+<tr>
+<td>효과</td>
+<td>줄일 시간 [ ], 운영 시간을 뺀 값 [ ], 가정 [ ]</td>
+</tr>
+<tr>
+<td>발주 단계의 중단 기준</td>
+<td>시험 [ ], 장비 지연 [ ]주, 추가 비용 [ ], 판단할 사람 [직책]</td>
+</tr>
+<tr>
+<td>붙임</td>
+<td>제안요청서 요구사항, 검수 기준</td>
+</tr>
+</tbody>
+</table></div>
+<p>해마다의 효과는 고른 안 하나로 셈하세요. <strong>[공공]</strong>은 돈으로 바꾸지 않아도 되므로 '줄인 시간'만 채워도 됩니다. 셈하는 순서는 견본 나-10의 첫해 계산을 따르세요.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>운영한 해</th>
+<th>줄인 시간</th>
+<th>효과</th>
+<th>운영비</th>
+<th>그해 남는 값</th>
+<th>누적</th>
+<th>구축비를 뺀 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫해</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>둘째 해</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>셋째 해</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>넷째 해</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>셈에 쓴 가정: 1시간의 값 [ ]원, 값을 정한 부서 [ ], 첫해에 셀 비율 [ ]%</li>
+<li>효과 = 줄인 시간 × 1시간의 값. 그해 남는 값 = 효과 − 운영비. 구축비를 뺀 값 = 누적 − 구축비 합계</li>
+</ul></div><div class="band"><h2>채운 모습 보기</h2><p>두 곳 모두 지어낸 기관과 회사입니다.</p><details><summary>공공 견본 <small>가상의 예</small></summary><p><strong>가상 견본</strong> 비용 지수는 시세가 아닙니다. 저사양 모델만 쓰는 안의 구축비를 100으로 놓은 가상의 계산입니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>항목 (비용 지수)</th>
+<th>요구안: 저사양만</th>
+<th>대비안: 규정 답변만 대형</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장비</td>
+<td>30</td>
+<td>50</td>
+</tr>
+<tr>
+<td>구축·연동</td>
+<td>25</td>
+<td>28</td>
+</tr>
+<tr>
+<td>문서 정리</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>보안 대책·심의 대응</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>시험·검수</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>교육</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>예비</td>
+<td>10</td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>구축비 합계</strong></td>
+<td><strong>100</strong></td>
+<td><strong>125</strong></td>
+</tr>
+<tr>
+<td>1년 운영비</td>
+<td>20</td>
+<td>25</td>
+</tr>
+<tr>
+<td><strong>구축비와 3년 운영비</strong></td>
+<td><strong>160</strong></td>
+<td><strong>200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>요청 문장: "요구안으로 예산을 요청한다. 내부 문서로 다시 시험해 규정 답변이 통과하지 못하면 규정 답변만 대형으로 바꾼다. 이때 구축비 25가 더 필요하므로 예비 10으로는 모자란다. 추가 확보 방법을 결재 때 함께 정한다."</li>
+<li>1년 운영비 20의 구성: 장비·소프트웨어 유지 8, 문서 갱신 4, 모델 다시 시험·교체 4, 점검·교육 4. 직원의 운영 시간은 넣지 않고 가-12에 따로 적음</li>
+<li>업무별로 나눈 구성은 장비와 구축·연동 값에, 영향평가 준비는 보안 대책·심의 대응 값에 들어 있음</li>
+<li>효과: 목표대로면 1년에 936시간. 첫해는 70%로 보아 약 655시간. 돈으로 바꾸지 않음</li>
+<li>제안요청서 요구사항: 9장의 11개 문장을 붙임. 검수 기준은 가-11을 붙임</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>발주 단계의 중단 기준</th>
+<th>정한 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>내부 문서 시험</td>
+<td>보완하고 한 번 더 시험해도 통과하지 못하면 그 업무만 더 큰 모델로 바꿈. 그래도 안 되면 그 업무를 뺌</td>
+</tr>
+<tr>
+<td>장비 일정</td>
+<td>장비가 계약 일정보다 2개월 넘게 늦으면 신청 서류 점검만 먼저 열고 규정 답변은 다음 해로 넘길지 정함. 판단: 기획 부서장</td>
+</tr>
+<tr>
+<td>추가 비용</td>
+<td>예비 10을 넘는 비용이 필요하면 결재를 다시 받음. 판단: 계획서 결재자</td>
+</tr>
+</tbody>
+</table></div></details><details><summary>금융 견본 <small>가상의 예</small></summary><p><strong>가상 견본</strong> 비용 지수는 시세가 아닙니다. 저사양 모델만 쓰는 안의 구축비를 100으로 놓은 가상의 계산입니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>항목 (비용 지수)</th>
+<th>비교안: 저사양만</th>
+<th>채택안: 상담 답변 초안만 대형</th>
+<th>비교안: 모두 대형</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장비</td>
+<td>28</td>
+<td><strong>48</strong></td>
+<td>75</td>
+</tr>
+<tr>
+<td>구축·연동</td>
+<td>24</td>
+<td><strong>27</strong></td>
+<td>26</td>
+</tr>
+<tr>
+<td>문서 정리</td>
+<td>10</td>
+<td><strong>10</strong></td>
+<td>10</td>
+</tr>
+<tr>
+<td>보안 대책·내부통제</td>
+<td>12</td>
+<td><strong>12</strong></td>
+<td>12</td>
+</tr>
+<tr>
+<td>시험·모델 검증</td>
+<td>10</td>
+<td><strong>11</strong></td>
+<td>11</td>
+</tr>
+<tr>
+<td>교육</td>
+<td>6</td>
+<td><strong>6</strong></td>
+<td>6</td>
+</tr>
+<tr>
+<td>예비</td>
+<td>10</td>
+<td><strong>13</strong></td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>구축비 합계</strong></td>
+<td><strong>100</strong></td>
+<td><strong>127</strong></td>
+<td><strong>156</strong></td>
+</tr>
+<tr>
+<td>1년 운영비</td>
+<td>22</td>
+<td><strong>28</strong></td>
+<td>36</td>
+</tr>
+<tr>
+<td><strong>구축비와 3년 운영비</strong></td>
+<td><strong>166</strong></td>
+<td><strong>211</strong></td>
+<td><strong>264</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>고르지 않은 까닭: 저사양만 쓰는 안은 상담 답변 초안이 시험을 통과하지 못함. 모두 대형으로 가는 안은 채택안보다 3년 비용이 53 많음. 채택안이 약 20% 적음</li>
+<li>3년 비용의 셈(구축비 + 1년 운영비 × 3): 저사양만 100 + 22 × 3 = 166, 채택안 127 + 28 × 3 = 211, 모두 대형 156 + 36 × 3 = 264</li>
+<li>모두 대형의 구축·연동(26)이 채택안(27)보다 작은 까닭: 모델의 크기를 한 가지로 맞추면 구축할 때 맞출 것이 조금 줄어든다고 가정함</li>
+<li>업무별로 나눈 구성은 장비와 구축·연동 값에 들어 있음</li>
+<li>1년 운영비 28에는 나-12의 직원 운영 시간까지 들어 있다고 가정함</li>
+</ul>
+<p><strong>효과 계산(투자 심의용)</strong> 목표대로면 1년에 3,300시간을 줄인다고 봅니다. 1시간을 지수 0.02로 바꾸고, 첫해는 쓰는 사람이 늘어나는 동안이므로 70%만 셉니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>운영한 해</th>
+<th>줄인 시간</th>
+<th>효과</th>
+<th>운영비</th>
+<th>그해 남는 값</th>
+<th>누적</th>
+<th>구축비 127을 뺀 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫해</td>
+<td>2,310</td>
+<td>46.2</td>
+<td>28</td>
+<td>18.2</td>
+<td>18.2</td>
+<td>-108.8</td>
+</tr>
+<tr>
+<td>둘째 해</td>
+<td>3,300</td>
+<td>66.0</td>
+<td>28</td>
+<td>38.0</td>
+<td>56.2</td>
+<td>-70.8</td>
+</tr>
+<tr>
+<td>셋째 해</td>
+<td>3,300</td>
+<td>66.0</td>
+<td>28</td>
+<td>38.0</td>
+<td>94.2</td>
+<td>-32.8</td>
+</tr>
+<tr>
+<td>넷째 해</td>
+<td>3,300</td>
+<td>66.0</td>
+<td>28</td>
+<td>38.0</td>
+<td>132.2</td>
+<td>5.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>첫해를 골라 한 줄씩 셈하면 다음과 같습니다. 둘째 해부터는 70%를 곱하지 않습니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>첫해의 값</th>
+<th>식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>줄인 시간</td>
+<td>3,300 × 70% = 2,310</td>
+</tr>
+<tr>
+<td>효과</td>
+<td>2,310 × 0.02 = 46.2</td>
+</tr>
+<tr>
+<td>그해 남는 값</td>
+<td>46.2 − 운영비 28 = 18.2</td>
+</tr>
+<tr>
+<td>구축비를 뺀 값</td>
+<td>18.2 − 구축비 127 = -108.8</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>그다음 해</th>
+<th>식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>해마다 남는 값</td>
+<td>3,300 × 0.02 = 66.0, 66.0 − 28 = 38.0</td>
+</tr>
+<tr>
+<td>둘째 해까지</td>
+<td>-108.8 + 38.0 = -70.8</td>
+</tr>
+<tr>
+<td>셋째 해까지</td>
+<td>-70.8 + 38.0 = -32.8</td>
+</tr>
+<tr>
+<td>넷째 해까지</td>
+<td>-32.8 + 38.0 = 5.2. 처음으로 0을 넘음</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>적는 문장: "줄어든 시간만으로는 3년 안에 구축비를 회수하지 못하고 넷째 해에 넘어선다. 인력을 줄여 얻는 돈이 아니라 상담원이 다른 일에 쓸 수 있는 시간으로 계산했다. 정정이 줄어드는 효과는 확인 전이라 넣지 않았다."</li>
+<li>제안요청서 요구사항: 9장의 11개 문장을 붙임. 검수 기준은 나-11을 붙임</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>발주 단계의 중단 기준</th>
+<th>정한 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>내부 문서 시험</td>
+<td>보완하고 한 번 더 시험해도 통과하지 못하면 그 업무만 더 큰 모델로 바꿈. 그래도 안 되면 그 업무를 뺌. 상담 답변 초안은 이미 대형이므로 보완 뒤에도 안 되면 뺌</td>
+</tr>
+<tr>
+<td>장비 일정</td>
+<td>장비가 계약 일정보다 2개월 넘게 늦으면 상담 두 업무만 먼저 열고 내규 답변과 회의록 정리는 뒤로 미룰지 정함. 판단: 디지털 부서장</td>
+</tr>
+<tr>
+<td>추가 비용</td>
+<td>예비 13을 넘는 비용이 필요하면 투자 심의를 다시 받음. 판단: 투자 심의 위원과 결재자</td>
+</tr>
+</tbody>
+</table></div></details></div><div class="band"><h2>점검표: 제안요청서 요구사항</h2><p>제안요청서에 옮길 문장은 9장에 있습니다. 여기서는 공고 전에 빠진 것이 없는지만 확인하세요. 괄호 안은 9장의 요구사항 번호입니다.</p><ul class="chk"><li><label><input type="checkbox" id="9-5-0"><span>대상 업무를 붙임 업무표의 업무로 한정했는가 (1)</span></label></li><li><label><input type="checkbox" id="9-5-1"><span>나눌 업무를 적고, 한 업무의 모델만 바꿀 수 있게 했는가 (2)</span></label></li><li><label><input type="checkbox" id="9-5-2"><span>총 파라미터를 적게 했는가 (3)</span></label></li><li><label><input type="checkbox" id="9-5-3"><span>시험한 모델과 납품할 모델의 버전과 저장 방식을 같게 했는가 (4)</span></label></li><li><label><input type="checkbox" id="9-5-4"><span>구축 뒤 내부 문서로 다시 시험하게 했는가 (5)</span></label></li><li><label><input type="checkbox" id="9-5-5"><span>통과하지 못했을 때의 보완 방법, 기간, 비용을 적게 했는가 (6)</span></label></li><li><label><input type="checkbox" id="9-5-6"><span>반입 목록, 출처, 무결성 자료, 라이선스 원문을 내게 했는가 (7)</span></label></li><li><label><input type="checkbox" id="9-5-7"><span>다시 시도할 횟수와 멈추는 조건, 사람이 멈추는 기능을 넣었는가 (8)</span></label></li><li><label><input type="checkbox" id="9-5-8"><span>납기, 견적의 유효기간, 늦어질 때의 일정을 적게 했는가 (9)</span></label></li><li><label><input type="checkbox" id="9-5-9"><span>사고 때 증거를 보전하고 조사와 보고에 협조하게 했는가 (10)</span></label></li><li><label><input type="checkbox" id="9-5-10"><span>사업이 끝날 때 넘겨받을 것을 적었는가 (11)</span></label></li><li><label><input type="checkbox" id="9-5-11"><span>업무표와 검수 기준을 붙였는가</span></label></li><li><label><input type="checkbox" id="9-5-12"><span>발주 단계의 중단 기준과 판단할 사람을 적었는가</span></label></li><li><label><input type="checkbox" id="9-5-13"><span>"협의하여 정함"이라고 남은 곳을 숫자나 날짜로 바꿨는가</span></label></li><li><label><input type="checkbox" id="9-5-14"><span>9장의 문장을 고쳤다면 계약 담당 부서의 확인을 받았는가</span></label></li></ul></div><div class="band end"><label class="done"><input type="checkbox" id="done-9"><span>이 장의 칸을 채웠습니다</span></label><p class="pn"><a href="ch08.html">이전: 보안 대책과 심의 일정</a><a class="btn" href="ch10.html">다음: 검수와 성과</a></p></div></main>
+<footer class="band"><p>『망분리 기관의 AI 에이전트 도입 계획』(이민호)의 실습 페이지입니다. 견본의 기관과 회사, 숫자는 모두 지어낸 값입니다. 실제 계획서나 모델 성능의 근거로 옮기지 마세요.</p>
+<p>규정은 2026년 12월 22일에 확인했습니다. 결재를 올리기 전에 원문을 다시 대조하세요. 서식은 자기 기관의 계획서를 쓰는 데 고쳐 쓸 수 있습니다. © 이민호</p></footer>
+<script src="app.js"></script></body></html>
