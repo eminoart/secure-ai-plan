@@ -6,12 +6,12 @@
 
 | 파일 | 쓰는 곳 |
 |---|---|
-| [빈 추진 계획서](files/plan-form.docx) | 1장부터 한 칸씩 채울 서식(워드) |
-| [공공 견본](files/sample-public.docx) | 끝까지 채운 가상 계획서(워드) |
-| [금융 견본](files/sample-finance.docx) | 끝까지 채운 가상 계획서(워드) |
-| [점검표](files/checklists.docx) | 회의와 심의 전에 볼 점검표(워드) |
-| [비용·효과 계산표](files/cost-benefit.xlsx) | 9장의 셈(엑셀) |
-| [한 번에 받기](files/all.zip) | 위의 다섯 파일 |
+| [빈 추진 계획서](docs/files/plan-form.docx) | 1장부터 한 칸씩 채울 서식(워드) |
+| [공공 견본](docs/files/sample-public.docx) | 끝까지 채운 가상 계획서(워드) |
+| [금융 견본](docs/files/sample-finance.docx) | 끝까지 채운 가상 계획서(워드) |
+| [점검표](docs/files/checklists.docx) | 회의와 심의 전에 볼 점검표(워드) |
+| [비용·효과 계산표](docs/files/cost-benefit.xlsx) | 9장의 셈(엑셀) |
+| [한 번에 받기](docs/files/all.zip) | 위의 다섯 파일 |
 
 - 견본의 기관과 회사, 숫자는 모두 지어낸 값입니다. 실제 계획서나 모델 성능의 근거로 옮기지 마세요.
 - 규정은 2026년 12월 22일에 확인했습니다. 결재를 올리기 전에 원문을 다시 대조하세요.
